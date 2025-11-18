@@ -1,0 +1,22 @@
+from datetime import datetime
+
+def capture_input():
+    # Prompt user for input and allow multiple entries
+    while True:
+        user_input = input("Please type something (type 'exit' to stop): ")
+        
+        if user_input.lower() == 'exit':
+            print("Exiting input capture.")
+            break
+
+        # Get timestamp
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+        # Save to file keylog.txt
+        with open("keylog.txt", "a") as f:
+            f.write(f"[{timestamp}] {user_input}\n")
+
+        print(f"Captured input: {user_input}")
+
+# Start capturing input
+capture_input()
